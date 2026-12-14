@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --brand: #8b5e3c;
+  --accent: #c6a15b;
+  --cream: #faf6ef;
+  --sand: #f1e9dc;
+  --espresso: #2b2118;
+  --muted: #7a6a58;
+  --danger: #b3402e;
+  --success: #2e7d4f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Cairo", system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--espresso);
+  line-height: 1.6;
+}
+
+html[dir="ltr"] h1,
+html[dir="ltr"] h2,
+html[dir="ltr"] h3,
+html[dir="ltr"] .display {
+  font-family: "Playfair Display", "Cairo", serif;
+}
+
+.font-lux {
+  font-family: "Playfair Display", "Cairo", serif;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Animations ---------- */
+@keyframes pulseGentle {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 14px rgba(198, 161, 91, 0.35);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 8px 22px rgba(198, 161, 91, 0.55);
+  }
+}
+
+.animate-order-btn {
+  animation: pulseGentle 1.9s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-backdrop-in {
+  animation: backdropIn 0.2s ease both;
+}
+
+@keyframes floatSoft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-soft {
+  animation: floatSoft 3.2s ease-in-out infinite;
+}
+
+/* Product image zoom */
+.product-img-wrap {
+  overflow: hidden;
+}
+
+.product-img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .product-img,
+.product-img-wrap:hover .product-img {
+  transform: scale(1.12);
+}
+
+/* Elegant scrollbar for drawers */
+.thin-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}

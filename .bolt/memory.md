@@ -24,7 +24,8 @@
 
 ## Decisions, constraints & rationale
 
-- Architecture: Next.js server component home page fetches fresh data per request (no build-time prerender) so admin edits appear immediately; client storefront components handle interactivity. Supabase tables: `products` and `store_settings` (6 demo perfumes seeded).
+- Architecture: Next.js server component home page fetches fresh data per request (no build-time prerender, not a static export) so admin edits appear immediately; client storefront components handle interactivity. Supabase tables: `products` and `store_settings` (6 demo perfumes seeded).
+- Deployment: Netlify. Fixed build by regenerating `pnpm-lock.yaml` after Supabase dep was added with a different package manager (Netlify uses frozen-lockfile installs) and removing the static `out` publish directory — the app uses Netlify's Next.js runtime as a server, not a static export.
 - Admin panel at /admin is PIN-protected — keep the auth gate and secure storage of the credential in mind; never store or expose the PIN value in code/memory. Owner manages products (all fields incl. stock status) and settings (title, colors, hero, WhatsApp number, socials, shipping fee, Facebook Pixel ID with auto-injected Meta Pixel script).
 - SEO: `<title>` and metadata dynamically reflect the configured store title (default "متجر دار العطر").
 - Instant search filters client-side in real time on first keystroke, in either language, no submit button.
